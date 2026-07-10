@@ -1,0 +1,37 @@
+[project]
+name = "decode-labs-project-2-iris-classifier"
+version = "0.1.0"
+description = "Iris flower classification using the K-Nearest Neighbors algorithm."
+readme = "README.md"
+authors = [
+    { name = "Hassan Javed", email = "hassanjaved777786@gmail.com" }
+]
+requires-python = ">=3.14"
+
+dependencies = [
+    "numpy>=2.3.0",
+    "scikit-learn>=1.7.0",
+]
+
+[project.scripts]
+iris-classifier = "iris_classifier:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.20",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.uv.build-backend]
+module-name = "iris_classifier"
+module-root = "src"
